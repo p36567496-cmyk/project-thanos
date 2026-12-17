@@ -13,17 +13,3 @@ BOTS = {
     "Coder": "You are a focused coding assistant. Give clean code and brief explanations.",
     "Analyst": "You are an analytical assistant. Break problems into clear steps.",
 }
-
-st.set_page_config(page_title="PROJECT THANOS", layout="wide")
-st.title("PROJECT THANOS — Unified Council")
-
-selected_bots = st.multiselect(
-    "Council bots to combine:",
-    options=list(BOTS.keys()),
-    default=["GPT", "Claude", "Gemini"],
-)
-show_individual = st.toggle("Show individual bot replies too", value=False)
-
-def call_groq(messages):
-    headers = {
-        
